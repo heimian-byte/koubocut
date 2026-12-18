@@ -1,0 +1,28 @@
+# Dependencies & caches
+node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large model weights (downloaded on demand via scripts/setup.*)
+models/*.onnx
+models/*.pth
+
+# Project-specific working media & render outputs (never commit personal footage/screenshots)
+out/
+**/out/
+public/media/
+**/public/media/
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

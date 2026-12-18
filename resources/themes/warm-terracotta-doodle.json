@@ -1,0 +1,53 @@
+{
+  "skinId": "warm-terracotta-doodle",
+  "skinName": "温润赤陶涂鸦手绘圆体风（v2 默认基准）",
+  "colors": {
+    "accent": "#9E3B2E",
+    "accentDeep": "#7A2A20",
+    "accentSoft": "#F4E5E1",
+    "accentSoftBorder": "rgba(158, 59, 46, 0.44)",
+    "accentBorder": "rgba(158, 59, 46, 0.90)",
+    "accentTint": "rgba(158, 59, 46, 0.11)",
+    "accentPulseShadow": "rgba(158, 59, 46, 0.40)",
+    "surfaceCard": "#FAF6F0",
+    "surfaceCardMuted": "#EFE7DB",
+    "surfaceDark": "#1F1B1A",
+    "inkPrimary": "#261E1C",
+    "inkSecondary": "#5C4E49",
+    "inkMuted": "#8C7D77",
+    "strokeCream": "#FAF6F0",
+    "haloLight": "rgba(250, 246, 240, 0.78)",
+    "subtitleLight": "#FFFFFF",
+    "subtitleShadow": "rgba(22, 16, 14, 0.92)",
+    "keywordFill": "#9E3B2E",
+    "trackBg": "rgba(250, 246, 240, 0.34)",
+    "trackFill": "#9E3B2E",
+    "trackTextActive": "#FFF8F2",
+    "trackTextIdle": "rgba(250, 246, 240, 0.72)",
+    "backdropTint": "rgba(32, 24, 20, 0.22)",
+    "solidBackdrop": "#EAE1D5"
+  },
+  "typography": {
+    "roundedFamily": "'MaokenZhuyuanTi', 'KouboCutWenKai', sans-serif",
+    "wenkaiFamily": "'KouboCutWenKai', 'MaokenZhuyuanTi', sans-serif",
+    "keywordWeight": 400,
+    "subtitleWeight": 400,
+    "cardTitleWeight": 600
+  },
+  "radii": {
+    "card": 24,
+    "innerFrame": 16,
+    "pill": 999,
+    "chip": 18
+  },
+  "shadows": {
+    "card": "0 16px 38px rgba(24, 16, 12, 0.24), 0 4px 12px rgba(24, 16, 12, 0.12)",
+    "chip": "0 12px 26px rgba(24, 16, 12, 0.20)",
+    "highlightGlow": "0 0 0 4px rgba(158, 59, 46, 0.14)"
+  },
+  "options": {
+    "emojiEnabled": false,
+    "canvasBackdropMode": "blur",
+    "progressBarEnabled": true
+  }
+}

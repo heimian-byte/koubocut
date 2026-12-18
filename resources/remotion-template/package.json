@@ -1,0 +1,25 @@
+{
+  "name": "koubocut-remotion-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "koubocut 9:16 竖屏口播标准化剪辑 Remotion 乐高模板（纯 Remotion 单引擎）",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts KouboCutMain",
+    "render": "remotion render src/index.ts KouboCutMain out/render_raw.mp4 --codec=h264 --crf=17"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "@remotion/motion-blur": "4.0.242",
+    "@remotion/noise": "4.0.242",
+    "@remotion/paths": "4.0.242",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

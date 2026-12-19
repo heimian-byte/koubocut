@@ -33,7 +33,7 @@ description: >-
 ### 第 1 步：素材读取与前处理准备
 1. **气口约定**：默认接收用户已自行粗剪好气口的口播视频，不擅自重切原片节奏（仅口头要求时才紧气口）。
 2. **整句收口铁律**：若用户指定固定时长（如“只剪 30 秒”），整秒落在半词/半句时，自动顺延至**最近的完整语义句尾并留 `0.2s` 呼吸尾**，严禁半字硬切。
-3. **字级转写**：提取字级精确时间戳（如 `faster-whisper`），用于咬死重音前 `1 帧` 与切态点。
+3. **字级转写**：运行 [scripts/transcribe_words.py](./scripts/transcribe_words.py)（基于 `faster-whisper`）提取毫秒级 `transcript.json` 与 `.srt`，用于咬死重音前 `1 帧` 与切态点。
 4. **隐私脱敏预处理**：识别所有真实截图里的敏感区域，运行 [scripts/blur_privacy.py](./scripts/blur_privacy.py) 生成脱敏图。
 
 ### 第 2 步：Step 1 剪前确认流（防误判 + 防撞脸）
@@ -84,6 +84,7 @@ description: >-
 | `./resources/sfx/` | 内置 3 级本地微音效 `.wav`（亦可用 [scripts/generate_sfx.py](./scripts/generate_sfx.py) 重建） |
 | `./resources/themes/` | 预置皮肤配置（默认 `warm-terracotta-doodle.json`） |
 | [scripts/setup.ps1](./scripts/setup.ps1) / [scripts/setup.sh](./scripts/setup.sh) | 新电脑一键初始化依赖与 RVM 模型 |
+| [scripts/transcribe_words.py](./scripts/transcribe_words.py) | `faster-whisper` 本地词级语音转写（输出 `transcript.json` + `.srt`） |
 | [scripts/matte_rvm.py](./scripts/matte_rvm.py) | 卷发 4 重防闪烁 RVM 抠像 + v2 加粗涂鸦双层描边 |
 | [scripts/blur_privacy.py](./scripts/blur_privacy.py) | 真实截图像素级二次高斯模糊隐私脱敏 |
 | [scripts/loudnorm.py](./scripts/loudnorm.py) | `ffmpeg loudnorm=I=-14:TP=-1.5:LRA=11` 成片响度终混 |

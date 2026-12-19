@@ -13,7 +13,7 @@
   - 双笔手绘框 `DoodleFrame`（`non-scaling-stroke` + `@remotion/paths` 实时勾出）
   - 内置免费商用常驻双字体：**猫啃珠圆体（`MaokenZhuyuanTi`）** + **霞鹜文楷（`LXGWWenKai-Medium`）**
 - **6 个高频画布乐高组件 + 3 个全局骨架组件**：单卡手术刀聚焦框、左竖屏+右一框一事要点框、双卡对比分屏、笔尖生长流程图、金句/大数字强调卡、人像肩上轻浮窗；全部纯由 `theme.json` 一键换肤。
-- **开箱即用工程脚本**：卷发 RVM 抠像与涂鸦描边（`matte_rvm.py`）、真实截图二次高斯模糊隐私脱敏（`blur_privacy.py`）、3 级克制微音效合成（`generate_sfx.py`）、平台标准 `-14 LUFS` 响度终混（`loudnorm.py`）。
+- **开箱即用工程脚本**：本地词级语音转写（`transcribe_words.py`）、卷发 RVM 抠像与涂鸦描边（`matte_rvm.py`）、真实截图二次高斯模糊隐私脱敏（`blur_privacy.py`）、3 级克制微音效合成（`generate_sfx.py`）、平台标准 `-14 LUFS` 响度终混（`loudnorm.py`）。
 
 ---
 
@@ -42,7 +42,7 @@ bash ./scripts/setup.sh
 ### 环境前提
 - **Node.js ≥ 18**（用于 `Remotion` 渲染）
 - **FFmpeg**（已加入系统 `PATH`，用于视频解码、模糊背景、VP9 透明通道与响度终混）
-- **Python ≥ 3.10**（用于 RVM 抠像、隐私脱敏与音效脚本；`setup` 脚本会自动检查并提示安装 `numpy / scipy / pillow / onnxruntime`）
+- **Python ≥ 3.10**（用于词级转写、RVM 抠像、隐私脱敏与音效脚本；`setup` 脚本会自动检查并提示安装 `numpy / scipy / pillow / onnxruntime / faster-whisper`）
 
 ---
 
@@ -61,6 +61,7 @@ koubocut/
 │   └── remotion-template/           # 纯 Remotion 乐高组件工程模板（不含 node_modules）
 └── scripts/
     ├── setup.ps1 / setup.sh         # 跨平台一键初始化脚本
+    ├── transcribe_words.py          # faster-whisper 本地词级语音转写（JSON + SRT）
     ├── matte_rvm.py                 # 卷发 4 重防闪烁 RVM 抠像 + v2 加粗涂鸦双层描边
     ├── blur_privacy.py              # 真实截图像素级二次高斯模糊脱敏工具
     ├── generate_sfx.py              # 3 级本地微音效程序化重建脚本
@@ -72,6 +73,12 @@ koubocut/
 ## 常用脚本示例
 
 ```bash
+# 0. 本地词级语音转写（输出 transcript.json 与同目录 .srt）
+python scripts/transcribe_words.py \
+  --video ./work/public/media/source.mp4 \
+  --out ./work/src/config/transcript.json \
+  --model small
+
 # 1. 卷发 RVM 抠像 + 生成 v2 加粗涂鸦描边（仅处理画布态区间）
 python scripts/matte_rvm.py \
   --video ./work/public/media/source.mp4 \

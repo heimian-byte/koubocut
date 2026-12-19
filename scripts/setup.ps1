@@ -3,7 +3,7 @@
   koubocut 跨电脑一键初始化脚本（Windows PowerShell）
 .DESCRIPTION
   1. 检查 Node.js、FFmpeg、Python 环境
-  2. 安装 Python 依赖（numpy, scipy, pillow, onnxruntime）
+  2. 安装 Python 依赖（numpy, scipy, pillow, onnxruntime, faster-whisper）
   3. 按需下载官方 RVM ONNX 模型权重到 models/rvm_mobilenetv3_fp32.onnx
   4. 可选安装 resources/remotion-template 依赖（-InstallTemplateDeps）
 #>
@@ -35,8 +35,8 @@ if (Get-Command "python" -ErrorAction SilentlyContinue) {
 
 if ($pyCmd) {
     Write-Host "[OK] Python found ($pyCmd)" -ForegroundColor Green
-    Write-Host "`nInstalling Python packages (numpy, scipy, pillow, onnxruntime)..." -ForegroundColor Yellow
-    & $pyCmd -m pip install --upgrade numpy scipy pillow onnxruntime
+    Write-Host "`nInstalling Python packages (numpy, scipy, pillow, onnxruntime, faster-whisper)..." -ForegroundColor Yellow
+    & $pyCmd -m pip install --upgrade numpy scipy pillow onnxruntime faster-whisper
 } else {
     Write-Warning "[MISSING] Neither 'python' nor 'py' found in PATH. Please install Python >= 3.10."
 }

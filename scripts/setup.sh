@@ -25,8 +25,8 @@ for tool in node npm ffmpeg python3; do
 done
 
 echo ""
-echo "Installing Python packages (numpy, scipy, pillow, onnxruntime)..."
-python3 -m pip install --upgrade numpy scipy pillow onnxruntime
+echo "Installing Python packages (numpy, scipy, pillow, onnxruntime, faster-whisper)..."
+python3 -m pip install --upgrade numpy scipy pillow onnxruntime faster-whisper
 
 if [ "$SKIP_MODEL" = false ]; then
   MODELS_DIR="$REPO_ROOT/models"
